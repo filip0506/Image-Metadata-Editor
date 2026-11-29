@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Image Metadata Editor</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="app-header">
+      <div>
+        <h1>Image Metadata Editor</h1>
+        <p class="subtitle">Works offline in your browser. Supports JPG, PNG, and WebP.</p>
+      </div>
+      <button id="themeButton" class="btn-secondary" type="button" aria-label="Toggle color theme">Dark mode</button>
+    </header>
+
+    <div id="uploadArea" class="upload-area">
+      <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp">
+      <label for="fileInput" class="upload-button">Choose Image</label>
+      <p id="fileNameText">No file chosen or drag an image here</p>
+    </div>
+
+    <div id="editorBox" class="editor-layout hidden">
+      <section class="panel">
+        <h2>Edit Metadata</h2>
+        <div id="editableFields"></div>
+
+        <div class="custom-section">
+          <h3>Add Custom Tag</h3>
+          <div class="custom-add-row">
+            <input id="customTagName" type="text" placeholder="Tag name">
+            <input id="customTagValue" type="text" placeholder="Tag value">
+            <button id="addCustomButton" class="btn-secondary" type="button">Add</button>
+          </div>
+          <div id="customFields"></div>
+        </div>
+
+        <div class="button-grid">
+          <button id="saveButton" class="btn-save" type="button">Save &amp; Download</button>
+          <button id="exportButton" class="btn-secondary" type="button">Export Metadata (.txt)</button>
+          <button id="gpsClearButton" class="btn-warning" type="button">Clear GPS Only</button>
+          <button id="clearButton" class="btn-clear" type="button">Remove All Metadata</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Preview &amp; Metadata</h2>
+        <img id="imagePreview" alt="Selected image preview">
+        <h3>Read-only Technical Tags</h3>
+        <pre id="technicalDisplay">None</pre>
+        <h3>All Readable Tags</h3>
+        <pre id="metadataDisplay">Metadata will appear here...</pre>
+        <details id="rawSettingsBox" class="raw-settings">
+          <summary>Raw / Development Settings</summary>
+          <pre id="rawSettingsDisplay">None</pre>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <div id="statusMessage" class="status-message" role="status" aria-live="polite"></div>
+
+  <script src="lib/piexif.js"></script>
+  <script src="lib/exif-reader.js"></script>
+  <script src="js/metadata-read.js"></script>
+  <script src="js/metadata-write.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
